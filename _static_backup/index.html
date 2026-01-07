@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berbinar - Platform Konsultasi Psikolog Terpercaya</title>
+    <meta name="description" content="Konsultasi dengan psikolog profesional semudah sentuhan jari. Temukan solusi kesehatan mentalmu bersama Berbinar.">
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Icon Library (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-brain" style="color: var(--primary-600); font-size: 2rem;"></i>
+                Berbinar
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Beranda</a>
+                <a href="psychologists.html" class="nav-link">Cari Psikolog</a>
+                <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
+                <a href="login.html" class="nav-link">Masuk</a>
+                <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Daftar Sekarang</a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="hidden" id="mobile-menu-btn">
+                <i class="ph ph-list" style="font-size: 1.5rem;"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="section" style="padding-top: calc(var(--header-height) + 60px); padding-bottom: 100px; background: radial-gradient(circle at top right, var(--primary-50), white);">
+        <div class="container">
+            <div class="grid" style="grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+                <div class="animate-fade-in">
+                    <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--primary-50); padding: 0.5rem 1rem; border-radius: 50px; color: var(--primary-700); font-weight: 600; margin-bottom: 1.5rem; border: 1px solid var(--primary-100);">
+                        <i class="ph-fill ph-star"></i>
+                        <span>Kesehatan Mental Prioritas Kami</span>
+                    </div>
+                    <h1 class="h1" style="margin-bottom: 1.5rem; color: var(--slate-900);">
+                        Temukan Ketenangan <span style="color: var(--primary-600);">Batinmu</span> Bersama Kami
+                    </h1>
+                    <p class="text-lead" style="margin-bottom: 2.5rem;">
+                        Platform konsultasi psikologi terintegrasi yang mempertemukanmu dengan psikolog profesional. Aman, nyaman, dan fleksibel.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="psychologists.html" class="btn btn-primary">
+                            Cari Psikolog <i class="ph-bold ph-arrow-right" style="margin-left: 0.5rem;"></i>
+                        </a>
+                        <a href="#cara-kerja" class="btn btn-outline">
+                            Pelajari Cara Kerja
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-4" style="margin-top: 3rem;">
+                        <div class="flex" style="margin-left: 10px;">
+                            <!-- Avatars stack simulation -->
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: #ccc; border: 2px solid white; margin-left: -10px;"></div>
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: #ddd; border: 2px solid white; margin-left: -10px;"></div>
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: #eee; border: 2px solid white; margin-left: -10px;"></div>
+                        </div>
+                        <div>
+                            <p class="font-bold" style="line-height: 1;">1000+</p>
+                            <p class="text-sm text-slate-500">Klien Terbantu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image" style="position: relative;">
+                   <div style="background: linear-gradient(135deg, var(--primary-100), var(--accent-50)); border-radius: 24px; width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                        <!-- Placeholder for Hero Image -->
+                        <i class="ph-duotone ph-users-three" style="font-size: 8rem; color: var(--primary-300); opacity: 0.5;"></i>
+
+                        <!-- Floating Card 1 -->
+                        <div class="card" style="position: absolute; bottom: 40px; left: -20px; padding: 1rem; width: 200px; animation: float 6s ease-in-out infinite;">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div style="width: 10px; height: 10px; background: var(--success); border-radius: 50%;"></div>
+                                <span class="text-sm font-bold">Konsultasi Selesai</span>
+                            </div>
+                            <p class="text-sm text-slate-500">"Sangat melegakan, terima kasih!"</p>
+                        </div>
+
+                         <!-- Floating Card 2 -->
+                         <div class="card" style="position: absolute; top: 40px; right: -20px; padding: 1rem; width: 180px; animation: float 8s ease-in-out infinite reverse;">
+                            <div class="flex items-center gap-2">
+                                <i class="ph-fill ph-shield-check" style="color: var(--primary-600); font-size: 1.5rem;"></i>
+                                <div>
+                                    <p class="font-bold text-sm">Privasi Aman</p>
+                                    <p class="text-sm text-slate-500">100% Rahasia</p>
+                                </div>
+                            </div>
+                        </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Excellence Section -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="text-center" style="max-width: 600px; margin: 0 auto 4rem auto;">
+                <h2 class="h2" style="margin-bottom: 1rem;">Kenapa Memilih Berbinar?</h2>
+                <p class="text-lead">Kami berkomitmen memberikan layanan kesehatan mental terbaik dengan standar profesional.</p>
+            </div>
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Feature 1 -->
+                <div class="card" style="text-align: center;">
+                    <div style="width: 64px; height: 64px; background: var(--primary-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                        <i class="ph-fill ph-certificate" style="font-size: 2rem; color: var(--primary-600);"></i>
+                    </div>
+                    <h3 class="h4" style="margin-bottom: 0.5rem;">Psikolog Terverifikasi</h3>
+                    <p class="text-slate-600">Seluruh psikolog kami memiliki SIPP & STR aktif serta terverifikasi secara ketat.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card" style="text-align: center;">
+                    <div style="width: 64px; height: 64px; background: var(--primary-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                        <i class="ph-fill ph-calendar-check" style="font-size: 2rem; color: var(--primary-600);"></i>
+                    </div>
+                    <h3 class="h4" style="margin-bottom: 0.5rem;">Jadwal Fleksibel</h3>
+                    <p class="text-slate-600">Pilih waktu konsultasi yang sesuai dengan kesibukanmu, online maupun offline.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card" style="text-align: center;">
+                    <div style="width: 64px; height: 64px; background: var(--primary-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                        <i class="ph-fill ph-lock-key" style="font-size: 2rem; color: var(--primary-600);"></i>
+                    </div>
+                    <h3 class="h4" style="margin-bottom: 0.5rem;">Data Terjamin Aman</h3>
+                    <p class="text-slate-600">Kami menerapkan enkripsi data sesuai standar keamanan untuk melindungi privasimu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--slate-900); color: white; padding: 80px 0 40px 0;">
+        <div class="container">
+            <div class="grid" style="grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem;">
+                <div>
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 1.5rem; display: inline-flex;">
+                        <i class="ph-fill ph-brain" style="color: var(--primary-400);"></i>
+                        Berbinar
+                    </a>
+                    <p style="color: var(--slate-400); margin-bottom: 2rem; max-width: 300px;">
+                        Platform kesehatan mental yang siap menemanimu bertumbuh menjadi versi terbaik dirimu.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" style="color: var(--slate-400); font-size: 1.5rem;"><i class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#" style="color: var(--slate-400); font-size: 1.5rem;"><i class="ph-fill ph-twitter-logo"></i></a>
+                        <a href="#" style="color: var(--slate-400); font-size: 1.5rem;"><i class="ph-fill ph-linkedin-logo"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="h5" style="color: white; margin-bottom: 1.5rem;">Layanan</h4>
+                    <ul class="flex flex-col gap-2">
+                        <li><a href="#" style="color: var(--slate-400);">Konsultasi Online</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Konsultasi Offline</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Tes Psikologi</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Webinar</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="h5" style="color: white; margin-bottom: 1.5rem;">Perusahaan</h4>
+                    <ul class="flex flex-col gap-2">
+                        <li><a href="#" style="color: var(--slate-400);">Tentang Kami</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Karir</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Blog</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="h5" style="color: white; margin-bottom: 1.5rem;">Dukungan</h4>
+                    <ul class="flex flex-col gap-2">
+                        <li><a href="#" style="color: var(--slate-400);">Bantuan</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Syarat & Ketentuan</a></li>
+                        <li><a href="#" style="color: var(--slate-400);">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--slate-800); padding-top: 2rem; text-align: center; color: var(--slate-500);">
+                &copy; 2024 PT Berbinar Insightful Indonesia. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</body>
+</html>

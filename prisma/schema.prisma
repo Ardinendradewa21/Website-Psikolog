@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enum untuk Role User
+enum Role {
+  CLIENT
+  PSYCHOLOGIST
+  ADMIN
+}
+
+// Enum untuk Status Booking
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(CLIENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relasi
+  clientProfile       ClientProfile?
+  psychologistProfile PsychologistProfile?
+  bookings            Booking[]            @relation("ClientBookings")
+}
+
+model ClientProfile {
+  id                    String               @id @default(cuid())
+  userId                String               @unique
+  user                  User                 @relation(fields: [userId], references: [id])
+  phone                 String?
+  address               String?
+  currentPsychologistId String?
+  currentPsychologist   PsychologistProfile? @relation("CurrentPsychologistClients", fields: [currentPsychologistId], references: [id])
+}
+
+model PsychologistProfile {
+  id              String          @id @default(cuid())
+  userId          String          @unique
+  user            User            @relation(fields: [userId], references: [id])
+  sippNumber      String          @unique // Nomor izin praktek
+  specialization  String[] // Array of strings untuk spesialisasi
+  experienceYears Int
+  bio             String? // Tambahkan @db.Text jika menggunakan native type, tapi String di Prisma cukup fleksibel
+  pricePerHour    Int
+  rating          Float           @default(0)
+  // Relation back to clients who currently have this psychologist assigned
+  currentClients  ClientProfile[] @relation("CurrentPsychologistClients")
+
+  // Relasi
+  schedules Schedule[]
+  bookings  Booking[]  @relation("PsychologistBookings")
+}
+
+model Schedule {
+  id             String              @id @default(cuid())
+  psychologistId String
+  psychologist   PsychologistProfile @relation(fields: [psychologistId], references: [id])
+  dayOfWeek      Int // 0-6 (Minggu-Sabtu)
+  startTime      String // Format "09:00"
+  endTime        String // Format "17:00"
+  isAvailable    Boolean             @default(true)
+}
+
+model Booking {
+  id             String              @id @default(cuid())
+  clientId       String
+  client         User                @relation("ClientBookings", fields: [clientId], references: [id])
+  psychologistId String
+  psychologist   PsychologistProfile @relation("PsychologistBookings", fields: [psychologistId], references: [id])
+
+  date        DateTime
+  timeSlot    String // "10:00"
+  status      BookingStatus @default(PENDING)
+  totalAmount Int
+
+  createdAt DateTime @default(now())
+}

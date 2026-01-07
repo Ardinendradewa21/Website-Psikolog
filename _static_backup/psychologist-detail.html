@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Rina Situmorang, M.Psi - Berbinar</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+        .calendar-day {
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .calendar-day:hover:not(.disabled) {
+            background-color: var(--primary-50);
+            color: var(--primary-600);
+        }
+        .calendar-day.active {
+            background-color: var(--primary-600);
+            color: white;
+        }
+        .calendar-day.disabled {
+            color: var(--slate-300);
+            cursor: not-allowed;
+        }
+        .time-slot {
+            padding: 10px;
+            border: 1px solid var(--slate-300);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .time-slot:hover {
+            border-color: var(--primary-600);
+            color: var(--primary-600);
+        }
+        .time-slot.selected {
+            background-color: var(--primary-600);
+            border-color: var(--primary-600);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="ph-fill ph-brain" style="color: var(--primary-600); font-size: 2rem;"></i>
+                Berbinar
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="psychologists.html" class="nav-link active">Cari Psikolog</a>
+                <a href="index.html#cara-kerja" class="nav-link">Cara Kerja</a>
+                <a href="login.html" class="nav-link">Masuk</a>
+                <a href="register.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Daftar Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container section" style="padding-top: calc(var(--header-height) + 40px);">
+
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-sm text-slate-500" style="margin-bottom: 2rem;">
+            <a href="index.html">Beranda</a>
+            <i class="ph-bold ph-caret-right"></i>
+            <a href="psychologists.html">Cari Psikolog</a>
+            <i class="ph-bold ph-caret-right"></i>
+            <span class="text-slate-900 font-bold">Dra. Rina Situmorang, M.Psi</span>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 3rem; align-items: start;">
+
+            <!-- Main Content -->
+            <div>
+                <!-- Profile Header -->
+                <div class="card flex gap-6 items-start" style="margin-bottom: 2rem;">
+                    <div style="width: 120px; height: 120px; background: var(--slate-200); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <i class="ph-fill ph-user" style="font-size: 4rem; color: var(--slate-500);"></i>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h1 class="h3" style="margin-bottom: 0.25rem;">Dra. Rina Situmorang, M.Psi</h1>
+                                <p class="text-lead text-primary font-bold">Psikolog Klinis Dewasa</p>
+                            </div>
+                            <div class="flex items-center gap-1 bg-yellow-100 text-yellow-800 px-2 py-1 rounded" style="background: #fef3c7; color: #854d0e; border-radius: 8px; font-weight: 600;">
+                                <i class="ph-fill ph-star"></i> 4.9
+                            </div>
+                        </div>
+                        <p class="text-slate-600" style="margin-bottom: 1rem;">
+                            "Setiap masalah memiliki jalan keluar. Mari kita temukan bersama dengan pendekatan yang hangat dan profesional."
+                        </p>
+                        <div class="flex gap-4 text-sm text-slate-500">
+                            <div class="flex items-center gap-2">
+                                <i class="ph-fill ph-briefcase"></i> 8 Tahun Pengalaman
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="ph-fill ph-identification-card"></i> SIPP: 123456789
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div style="border-bottom: 1px solid var(--slate-200); margin-bottom: 2rem;">
+                    <div class="flex gap-8">
+                        <button class="font-bold text-primary" style="padding-bottom: 1rem; border-bottom: 2px solid var(--primary-600);">Tentang</button>
+                        <button class="text-slate-500 font-medium" style="padding-bottom: 1rem;">Ulasan (124)</button>
+                    </div>
+                </div>
+
+                <!-- Tab Content -->
+                <div style="margin-bottom: 3rem;">
+                    <h3 class="h4" style="margin-bottom: 1rem;">Latar Belakang</h3>
+                    <p class="text-slate-600 mb-4" style="margin-bottom: 1.5rem;">
+                        Dra. Rina adalah psikolog klinis yang berpengalaman menangani kasus kecemasan, depresi, dan trauma pada orang dewasa. Beliau lulusan Magister Profesi Psikologi Universitas Indonesia dan telah berpraktik selama lebih dari 8 tahun.
+                    </p>
+
+                    <h3 class="h4" style="margin-bottom: 1rem;">Spesialisasi</h3>
+                    <div class="flex gap-2 flex-wrap mb-6" style="margin-bottom: 1.5rem;">
+                        <span style="background: var(--slate-100); padding: 8px 16px; border-radius: 50px;">Kecemasan (Anxiety)</span>
+                        <span style="background: var(--slate-100); padding: 8px 16px; border-radius: 50px;">Depresi</span>
+                        <span style="background: var(--slate-100); padding: 8px 16px; border-radius: 50px;">Trauma Healing</span>
+                        <span style="background: var(--slate-100); padding: 8px 16px; border-radius: 50px;">Manajemen Stress</span>
+                    </div>
+                </div>
+
+                <!-- Booking Calendar -->
+                <h3 class="h4" style="margin-bottom: 1.5rem;">Jadwal Tersedia</h3>
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4" style="margin-bottom: 1.5rem;">
+                        <h4 class="h5">Desember 2024</h4>
+                        <div class="flex gap-2">
+                            <button class="btn btn-outline" style="padding: 4px 8px;"><i class="ph-bold ph-caret-left"></i></button>
+                            <button class="btn btn-outline" style="padding: 4px 8px;"><i class="ph-bold ph-caret-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid mb-6" style="margin-bottom: 2rem;">
+                        <div class="text-sm font-bold text-slate-400">Sen</div>
+                        <div class="text-sm font-bold text-slate-400">Sel</div>
+                        <div class="text-sm font-bold text-slate-400">Rab</div>
+                        <div class="text-sm font-bold text-slate-400">Kam</div>
+                        <div class="text-sm font-bold text-slate-400">Jum</div>
+                        <div class="text-sm font-bold text-slate-400">Sab</div>
+                        <div class="text-sm font-bold text-slate-400">Min</div>
+
+                        <!-- Dates -->
+                        <div class="calendar-day disabled">26</div>
+                        <div class="calendar-day disabled">27</div>
+                        <div class="calendar-day disabled">28</div>
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+
+                        <div class="calendar-day">5</div>
+                        <div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div>
+                        <div class="calendar-day active">8</div>
+                        <div class="calendar-day">9</div>
+                        <div class="calendar-day disabled">10</div>
+                        <div class="calendar-day">11</div>
+                    </div>
+
+                    <h5 class="h6" style="margin-bottom: 1rem;">Pilih Jam (Kamis, 8 Des 2024)</h5>
+                    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 1rem;">
+                        <button class="time-slot" onclick="selectSlot(this)">09:00</button>
+                        <button class="time-slot" onclick="selectSlot(this)">10:00</button>
+                        <button class="time-slot disabled" style="background: var(--slate-100); cursor: not-allowed; color: var(--slate-400);">11:00</button>
+                        <button class="time-slot" onclick="selectSlot(this)">13:00</button>
+                        <button class="time-slot" onclick="selectSlot(this)">14:00</button>
+                        <button class="time-slot selected" onclick="selectSlot(this)">16:00</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Booking Summary Sidebar -->
+            <aside style="position: sticky; top: 100px;">
+                <div class="card" style="border: 2px solid var(--primary-100);">
+                    <h3 class="h5" style="margin-bottom: 1.5rem;">Ringkasan Booking</h3>
+
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-100);">
+                        <p class="text-sm text-slate-500 mb-1">Psikolog</p>
+                        <p class="font-bold">Dra. Rina Situmorang, M.Psi</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-100);">
+                        <p class="text-sm text-slate-500 mb-1">Waktu</p>
+                        <p class="font-bold">Kamis, 8 Des 2024</p>
+                        <p class="font-bold text-primary">16:00 - 17:00 WIB</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <p class="text-sm text-slate-500 mb-1">Total Biaya</p>
+                        <p class="h3 text-primary">Rp 150.000</p>
+                    </div>
+
+                    <a href="booking.html" class="btn btn-primary" style="width: 100%;">Lanjut ke Pembayaran</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Script for interaction -->
+    <script>
+        function selectSlot(element) {
+            if(element.classList.contains('disabled')) return;
+
+            // Remove selected from all
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+
+            // Add selected to clicked
+            element.classList.add('selected');
+        }
+    </script>
+</body>
+</html>
